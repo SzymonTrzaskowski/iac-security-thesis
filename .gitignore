@@ -1,0 +1,17 @@
+# Terraform - katalog z pobranymi dostawcami i modułami
+**/.terraform/*
+
+# Pliki stanu - mogą zawierać dane poufne (rozdz. II.3.2)
+*.tfstate
+*.tfstate.*
+
+# Logi awarii i pliki planu
+crash.log
+crash.*.log
+*.tfplan
+
+# Lokalne raporty skanerów (w potoku zapisywane jako artefakty)
+reports/
+kics-out/
+
+# UWAGA: .terraform.lock.hcl NIE jest ignorowany - przypina wersję dostawcy AWS
