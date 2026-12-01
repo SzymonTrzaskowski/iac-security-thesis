@@ -1,0 +1,115 @@
+# --- Zasobnik z danymi aplikacji ---
+
+resource "aws_s3_bucket" "data" {
+  bucket = "${var.project}-app-data"
+}
+
+# B01 (K1): blokada dostepu publicznego wylaczona
+resource "aws_s3_bucket_public_access_block" "data" {
+  bucket                  = aws_s3_bucket.data.id
+  block_public_acls       = false
+  block_public_policy     = false
+  ignore_public_acls      = false
+  restrict_public_buckets = false
+}
+
+# B02 (K1): polityka zezwala kazdemu (Principal "*") na odczyt obiektow
+# B15 (K4): polityka nie wymusza szyfrowanego polaczenia (brak warunku aws:SecureTransport)
+resource "aws_s3_bucket_policy" "data" {
+  bucket = aws_s3_bucket.data.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "PublicRead"
+        Effect    = "Allow"
+        Principal = "*"
+        Action    = "s3:GetObject"
+        Resource  = "${aws_s3_bucket.data.arn}/*"
+      }
+    ]
+  })
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "data" {
+  bucket = aws_s3_bucket.data.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm     = "aws:kms"
+      kms_master_key_id = aws_kms_key.main.arn
+    }
+    bucket_key_enabled = true
+  }
+}
+
+# B27 (K7): brak zasobu aws_s3_bucket_logging - dostep do zasobnika nie jest logowany
+# B28 (K8): brak zasobu aws_s3_bucket_versioning - wersjonowanie wylaczone
+
+# --- Zasobnik z kopiami zapasowymi ---
+
+resource "aws_s3_bucket" "backups" {
+  bucket = "${var.project}-backups"
+}
+
+# B03 (K1): brak zasobu aws_s3_bucket_public_access_block dla tego zasobnika
+
+resource "aws_s3_bucket_versioning" "backups" {
+  bucket = aws_s3_bucket.backups.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "backups" {
+  bucket = aws_s3_bucket.backups.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm     = "aws:kms"
+      kms_master_key_id = aws_kms_key.main.arn
+    }
+    bucket_key_enabled = true
+  }
+}
+
+resource "aws_s3_bucket_logging" "backups" {
+  bucket        = aws_s3_bucket.backups.id
+  target_bucket = aws_s3_bucket.logs.id
+  target_prefix = "s3/backups/"
+}
+
+# --- Zasobnik na logi (CloudTrail, load balancer, dostep do S3) ---
+
+resource "aws_s3_bucket" "logs" {
+  bucket = "${var.project}-logs"
+}
+
+resource "aws_s3_bucket_public_access_block" "logs" {
+  bucket                  = aws_s3_bucket.logs.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_versioning" "logs" {
+  bucket = aws_s3_bucket.logs.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+# Logi load balancera wymagaja szyfrowania kluczem zarzadzanym przez S3 (SSE-S3)
+resource "aws_s3_bucket_server_side_encryption_configuration" "logs" {
+  bucket = aws_s3_bucket.logs.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
+}
