@@ -20,13 +20,12 @@ on:
 permissions:
   contents: read
 
-# Obrazy skanerow i pakiet regul Trivy przypiete skrotem (digest),
-# aby kazde uruchomienie korzystalo z identycznych wersji narzedzi i regul
+# Obrazy skanerow przypiete skrotem (digest), aby kazde uruchomienie
+# korzystalo z identycznych wersji narzedzi i ich regul
 env:
   CHECKOV_IMAGE: bridgecrew/checkov:3.4.0@sha256:ece5efac4443084ca273072909985dce988a81e8cc94faa305aeda0df27c68f9
   TRIVY_IMAGE: aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c
   KICS_IMAGE: checkmarx/kics:v2.2.0@sha256:ef29dbac14b046b1ef65f3280646112e927a61781c5f01bca1aeb723e0b96003
-  TRIVY_CHECKS_BUNDLE: ghcr.io/aquasecurity/trivy-checks@sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058
 
 jobs:
   scan:
@@ -60,17 +59,18 @@ jobs:
             --output-file-path "console,/src/reports/checkov-$TARGET.json" \
             --compact
 
+      # --skip-check-update: Trivy nie pobiera aktualnego pakietu regul,
+      # tylko uzywa zestawu wbudowanego w wersje 0.76.1 (komunikat
+      # "Falling back to embedded checks" jest w tym przypadku zamierzony)
       - name: Trivy
         if: matrix.tool == 'trivy'
         run: |
-          docker run --rm -v trivy-cache:/root/.cache -v "$PWD:/src" "$TRIVY_IMAGE" \
+          docker run --rm -v "$PWD:/src" "$TRIVY_IMAGE" \
             fs --scanners misconfig,secret \
-            --checks-bundle-repository "$TRIVY_CHECKS_BUNDLE" \
-            --skip-version-check \
+            --skip-check-update --skip-version-check \
             --format json --output "/src/reports/trivy-$TARGET.json" \
             "/src/$TARGET"
-          docker run --rm -v trivy-cache:/root/.cache "$TRIVY_IMAGE" version
-          docker run --rm -v trivy-cache:/root/.cache -v "$PWD:/src" "$TRIVY_IMAGE" \
+          docker run --rm -v "$PWD:/src" "$TRIVY_IMAGE" \
             fs --scanners misconfig,secret \
             --skip-check-update --skip-version-check \
             --format table --exit-code 1 \
