@@ -13,9 +13,9 @@ provider "aws" {
   region = var.region
 
   # B22 (K6): klucze dostepowe zapisane wprost w kodzie
-  # (przykladowe, nieprawdziwe klucze z dokumentacji AWS)
-  access_key = "AKIAIOSFODNN7EXAMPLE"
-  secret_key = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+  # (losowo wygenerowane, nieprawdziwe klucze - nie naleza do zadnego konta AWS)
+  access_key = "AKIAMHIXAOD7SI4DAG47"
+  secret_key = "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"
 
   default_tags {
     tags = {

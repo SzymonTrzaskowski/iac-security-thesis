@@ -1,0 +1,95 @@
+# Potok CI/CD: statyczna analiza bezpieczenstwa kodu Terraform
+# trzema skanerami (Checkov, Trivy, KICS) dla dwoch wersji infrastruktury.
+name: IaC security scan
+
+on:
+  pull_request:
+    paths:
+      - "vulnerable/**"
+      - "fixed/**"
+      - ".github/workflows/iac-scan.yml"
+  push:
+    branches: [main]
+    paths:
+      - "vulnerable/**"
+      - "fixed/**"
+      - ".github/workflows/iac-scan.yml"
+  workflow_dispatch:
+
+# Potok tylko czyta repozytorium - minimalne uprawnienia tokenu
+permissions:
+  contents: read
+
+# Obrazy skanerow i pakiet regul Trivy przypiete skrotem (digest),
+# aby kazde uruchomienie korzystalo z identycznych wersji narzedzi i regul
+env:
+  CHECKOV_IMAGE: bridgecrew/checkov:3.4.0@sha256:ece5efac4443084ca273072909985dce988a81e8cc94faa305aeda0df27c68f9
+  TRIVY_IMAGE: aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c
+  KICS_IMAGE: checkmarx/kics:v2.2.0@sha256:ef29dbac14b046b1ef65f3280646112e927a61781c5f01bca1aeb723e0b96003
+  TRIVY_CHECKS_BUNDLE: ghcr.io/aquasecurity/trivy-checks@sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058
+
+jobs:
+  scan:
+    name: ${{ matrix.tool }} / ${{ matrix.target }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [checkov, trivy, kics]
+        target: [vulnerable, fixed]
+    env:
+      TARGET: ${{ matrix.target }}
+
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Przygotowanie katalogu raportow
+        run: mkdir -p reports && chmod 777 reports
+
+      - name: Checkov
+        if: matrix.tool == 'checkov'
+        run: |
+          docker run --rm -v "$PWD:/src" "$CHECKOV_IMAGE" \
+            -d "/src/$TARGET" \
+            --framework terraform secrets \
+            -o cli -o json \
+            --output-file-path "console,/src/reports/checkov-$TARGET.json" \
+            --compact
+
+      - name: Trivy
+        if: matrix.tool == 'trivy'
+        run: |
+          docker run --rm -v trivy-cache:/root/.cache -v "$PWD:/src" "$TRIVY_IMAGE" \
+            fs --scanners misconfig,secret \
+            --checks-bundle-repository "$TRIVY_CHECKS_BUNDLE" \
+            --skip-version-check \
+            --format json --output "/src/reports/trivy-$TARGET.json" \
+            "/src/$TARGET"
+          docker run --rm -v trivy-cache:/root/.cache "$TRIVY_IMAGE" version
+          docker run --rm -v trivy-cache:/root/.cache -v "$PWD:/src" "$TRIVY_IMAGE" \
+            fs --scanners misconfig,secret \
+            --skip-check-update --skip-version-check \
+            --format table --exit-code 1 \
+            "/src/$TARGET"
+
+      - name: KICS
+        if: matrix.tool == 'kics'
+        run: |
+          docker run --rm -v "$PWD:/src" "$KICS_IMAGE" \
+            scan -p "/src/$TARGET" \
+            -o /src/reports --output-name "kics-$TARGET" \
+            --report-formats json \
+            --no-progress
+
+      - name: Zapis raportu jako artefaktu
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: raport-${{ matrix.tool }}-${{ matrix.target }}
+          path: reports/
+          if-no-files-found: error
+          retention-days: 90
