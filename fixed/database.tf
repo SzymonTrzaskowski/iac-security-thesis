@@ -47,3 +47,9 @@ resource "aws_db_instance" "main" {
   copy_tags_to_snapshot      = true
   skip_final_snapshot        = true
 }
+
+# B03 (K1) - poprawione: migawka bazy nie jest udostepniana innym kontom
+resource "aws_db_snapshot" "pre_migration" {
+  db_instance_identifier = aws_db_instance.main.identifier
+  db_snapshot_identifier = "${var.project}-db-pre-migration"
+}

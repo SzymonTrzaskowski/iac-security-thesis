@@ -42,3 +42,11 @@ resource "aws_db_instance" "main" {
   copy_tags_to_snapshot      = true
   skip_final_snapshot        = true
 }
+
+# B03 (K1): migawka bazy udostepniona publicznie - kazde konto AWS
+# moze ja skopiowac i odtworzyc z niej baze danych
+resource "aws_db_snapshot" "pre_migration" {
+  db_instance_identifier = aws_db_instance.main.identifier
+  db_snapshot_identifier = "${var.project}-db-pre-migration"
+  shared_accounts        = ["all"]
+}

@@ -69,7 +69,6 @@ resource "aws_s3_bucket" "backups" {
   bucket = "${var.project}-backups"
 }
 
-# B03 (K1) - poprawione: dodano blokade dostepu publicznego
 resource "aws_s3_bucket_public_access_block" "backups" {
   bucket                  = aws_s3_bucket.backups.id
   block_public_acls       = true
