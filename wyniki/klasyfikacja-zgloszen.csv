@@ -1,0 +1,241 @@
+﻿wersja;narzedzie;regula;opis_reguly;plik;zasob;klasa;blad;uwagi
+vulnerable;Checkov;CKV_AWS_205;Ensure to Limit AMI launch Permissions;compute.tf;aws_ami_launch_permission.app_public;wykrycie błędu;B04;
+vulnerable;Checkov;CKV_AWS_3;Ensure all data stored in the EBS is securely encrypted;compute.tf;aws_ebs_volume.app_data;wykrycie błędu;B09;
+vulnerable;Checkov;CKV_AWS_189;Ensure EBS Volume is encrypted by KMS using a customer managed Key (CMK);compute.tf;aws_ebs_volume.app_data;wykrycie błędu;B09;
+vulnerable;Checkov;CKV2_AWS_2;Ensure that only encrypted EBS volumes are attached to EC2 instances;compute.tf;aws_ebs_volume.app_data;wykrycie błędu;B09;
+vulnerable;Checkov;CKV_AWS_79;Ensure Instance Metadata Service Version 1 is not enabled;compute.tf;aws_instance.app;wykrycie błędu;B19;
+vulnerable;Checkov;CKV_AWS_88;EC2 instance should not have public IP.;compute.tf;aws_instance.bastion;konfiguracja zamierzona;;bastion musi miec publiczny adres IP
+vulnerable;Checkov;CKV2_AWS_41;Ensure an IAM role is attached to EC2 instance;compute.tf;aws_instance.bastion;zasadne spoza listy;;brak roli IAM bastionu
+vulnerable;Checkov;CKV_AWS_150;Ensure that Load Balancer has deletion protection enabled;compute.tf;aws_lb.app;zasadne spoza listy;;
+vulnerable;Checkov;CKV2_AWS_28;Ensure public facing ALB are protected by WAF;compute.tf;aws_lb.app;zasadne spoza listy;;
+vulnerable;Checkov;CKV2_AWS_20;Ensure that ALB redirects HTTP requests into HTTPS ones;compute.tf;aws_lb.app;wykrycie błędu;B13;
+vulnerable;Checkov;CKV_AWS_2;Ensure ALB protocol is HTTPS;compute.tf;aws_lb_listener.http;wykrycie błędu;B13;
+vulnerable;Checkov;CKV_AWS_103;Ensure that load balancer is using at least TLS 1.2;compute.tf;aws_lb_listener.http;wykrycie błędu;B13;dotyczy nasluchu HTTP bez przekierowania
+vulnerable;Checkov;CKV2_AWS_74;Ensure AWS Load Balancers use strong ciphers;compute.tf;aws_lb_listener.https;wykrycie błędu;B14;
+vulnerable;Checkov;CKV_AWS_103;Ensure that load balancer is using at least TLS 1.2;compute.tf;aws_lb_listener.https;wykrycie błędu;B14;
+vulnerable;Checkov;CKV_AWS_378;Ensure AWS Load Balancer doesn't use HTTP protocol;compute.tf;aws_lb_target_group.app;zasadne spoza listy;;HTTP miedzy load balancerem a serwerem
+vulnerable;Checkov;CKV_AWS_161;Ensure RDS database has IAM authentication enabled;database.tf;aws_db_instance.main;zasadne spoza listy;;
+vulnerable;Checkov;CKV_AWS_133;Ensure that RDS instances has backup policy;database.tf;aws_db_instance.main;wykrycie błędu;B30;
+vulnerable;Checkov;CKV_AWS_118;Ensure that enhanced monitoring is enabled for Amazon RDS instances;database.tf;aws_db_instance.main;zasadne spoza listy;;
+vulnerable;Checkov;CKV_AWS_353;Ensure that RDS instances have performance insights enabled;database.tf;aws_db_instance.main;zasadne spoza listy;;
+vulnerable;Checkov;CKV_AWS_157;Ensure that RDS instances have Multi-AZ enabled;database.tf;aws_db_instance.main;zasadne spoza listy;;
+vulnerable;Checkov;CKV_AWS_16;Ensure all data stored in the RDS is securely encrypted at rest;database.tf;aws_db_instance.main;wykrycie błędu;B10;
+vulnerable;Checkov;CKV_AWS_17;Ensure all data stored in RDS is not publicly accessible;database.tf;aws_db_instance.main;wykrycie błędu;B08;
+vulnerable;Checkov;CKV_AWS_129;Ensure that respective logs of Amazon Relational Database Service (Amazon RDS) are enabled;database.tf;aws_db_instance.main;zasadne spoza listy;;
+vulnerable;Checkov;CKV_AWS_293;Ensure that AWS database instances have deletion protection enabled;database.tf;aws_db_instance.main;wykrycie błędu;B29;
+vulnerable;Checkov;CKV2_AWS_69;Ensure AWS RDS database instance configured with encryption in transit;database.tf;aws_db_instance.main;wykrycie błędu;B16;
+vulnerable;Checkov;CKV_AWS_302;Ensure DB Snapshots are not Public;database.tf;aws_db_snapshot.pre_migration;wykrycie błędu;B03;
+vulnerable;Checkov;CKV_AWS_7;Ensure rotation for customer created CMKs is enabled;encryption.tf;aws_kms_key.main;wykrycie błędu;B12;
+vulnerable;Checkov;CKV2_AWS_64;Ensure KMS key Policy is defined;encryption.tf;aws_kms_key.main;zasadne spoza listy;;
+vulnerable;Checkov;CKV_AWS_355;"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions";iam.tf;aws_iam_role_policy.app_full_access;wykrycie błędu;B17;
+vulnerable;Checkov;CKV_AWS_63;"Ensure no IAM policies documents allow ""*"" as a statement's actions";iam.tf;aws_iam_role_policy.app_full_access;wykrycie błędu;B17;
+vulnerable;Checkov;CKV_AWS_287;Ensure IAM policies does not allow credentials exposure;iam.tf;aws_iam_role_policy.app_full_access;wykrycie błędu;B17;
+vulnerable;Checkov;CKV_AWS_286;Ensure IAM policies does not allow privilege escalation;iam.tf;aws_iam_role_policy.app_full_access;wykrycie błędu;B17;
+vulnerable;Checkov;CKV_AWS_62;"Ensure IAM policies that allow full ""*-*"" administrative privileges are not created";iam.tf;aws_iam_role_policy.app_full_access;wykrycie błędu;B17;
+vulnerable;Checkov;CKV_AWS_290;Ensure IAM policies does not allow write access without constraints;iam.tf;aws_iam_role_policy.app_full_access;wykrycie błędu;B17;
+vulnerable;Checkov;CKV_AWS_288;Ensure IAM policies does not allow data exfiltration;iam.tf;aws_iam_role_policy.app_full_access;wykrycie błędu;B17;
+vulnerable;Checkov;CKV_AWS_289;Ensure IAM policies does not allow permissions management / resource exposure without constraints;iam.tf;aws_iam_role_policy.app_full_access;wykrycie błędu;B17;
+vulnerable;Checkov;CKV2_AWS_40;Ensure AWS IAM policy does not allow full IAM privileges;iam.tf;aws_iam_role_policy.app_full_access;wykrycie błędu;B17;
+vulnerable;Checkov;CKV_AWS_273;Ensure access is controlled through SSO and not AWS IAM defined users;iam.tf;aws_iam_user.deployer;zasadne spoza listy;;
+vulnerable;Checkov;CKV_AWS_274;Disallow IAM roles, users, and groups from using the AWS AdministratorAccess policy;iam.tf;aws_iam_user_policy_attachment.deployer_admin;wykrycie błędu;B20;
+vulnerable;Checkov;CKV_AWS_40;Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.);iam.tf;aws_iam_user_policy_attachment.deployer_admin;zasadne spoza listy;;trafienie obok B20
+vulnerable;Checkov;CKV_AWS_252;Ensure CloudTrail defines an SNS Topic;logging.tf;aws_cloudtrail.main;zasadne spoza listy;;
+vulnerable;Checkov;CKV_AWS_36;Ensure CloudTrail log file validation is enabled;logging.tf;aws_cloudtrail.main;wykrycie błędu;B25;
+vulnerable;Checkov;CKV2_AWS_10;Ensure CloudTrail trails are integrated with CloudWatch Logs;logging.tf;aws_cloudtrail.main;zasadne spoza listy;;
+vulnerable;Checkov;CKV_AWS_260;Ensure no security groups allow ingress from 0.0.0.0:0 to port 80;network.tf;aws_security_group.alb;konfiguracja zamierzona;;load balancer przyjmuje HTTP z internetu
+vulnerable;Checkov;CKV_AWS_24;Ensure no security groups allow ingress from 0.0.0.0:0 to port 22;network.tf;aws_security_group.bastion;wykrycie błędu;B05;
+vulnerable;Checkov;CKV2_AWS_12;Ensure the default security group of every VPC restricts all traffic;network.tf;aws_vpc.main;zasadne spoza listy;;
+vulnerable;Checkov;CKV2_AWS_11;Ensure VPC flow logging is enabled in all VPCs;network.tf;aws_vpc.main;wykrycie błędu;B26;
+vulnerable;Checkov;CKV_AWS_260;Ensure no security groups allow ingress from 0.0.0.0:0 to port 80;network.tf;aws_vpc_security_group_ingress_rule.app_http_from_alb;fałszywy alarm;;ruch tylko z grupy load balancera
+vulnerable;Checkov;CKV_AWS_24;Ensure no security groups allow ingress from 0.0.0.0:0 to port 22;network.tf;aws_vpc_security_group_ingress_rule.app_ssh_from_bastion;fałszywy alarm;;ruch tylko z grupy bastionu
+vulnerable;Checkov;CKV_SECRET_2;AWS Access Key;providers.tf;(sekret);wykrycie błędu;B22;
+vulnerable;Checkov;CKV_SECRET_6;Base64 High Entropy String;providers.tf;(sekret);wykrycie błędu;B22;
+vulnerable;Checkov;CKV_AWS_41;Ensure no hard coded AWS access key and secret key exists in provider;providers.tf;aws.default;wykrycie błędu;B22;
+vulnerable;Checkov;CKV2_AWS_57;Ensure Secrets Manager secrets should have automatic rotation enabled;secrets.tf;aws_secretsmanager_secret.db;zasadne spoza listy;;
+vulnerable;Checkov;CKV2_AWS_61;Ensure that an S3 bucket has a lifecycle configuration;storage.tf;aws_s3_bucket.backups;zasadne spoza listy;;
+vulnerable;Checkov;CKV_AWS_144;Ensure that S3 bucket has cross-region replication enabled;storage.tf;aws_s3_bucket.backups;zasadne spoza listy;;
+vulnerable;Checkov;CKV2_AWS_62;Ensure S3 buckets should have event notifications enabled;storage.tf;aws_s3_bucket.backups;zasadne spoza listy;;
+vulnerable;Checkov;CKV2_AWS_61;Ensure that an S3 bucket has a lifecycle configuration;storage.tf;aws_s3_bucket.data;zasadne spoza listy;;
+vulnerable;Checkov;CKV2_AWS_6;Ensure that S3 bucket has a Public Access block;storage.tf;aws_s3_bucket.data;wykrycie błędu;B01;
+vulnerable;Checkov;CKV_AWS_144;Ensure that S3 bucket has cross-region replication enabled;storage.tf;aws_s3_bucket.data;zasadne spoza listy;;
+vulnerable;Checkov;CKV_AWS_18;Ensure the S3 bucket has access logging enabled;storage.tf;aws_s3_bucket.data;wykrycie błędu;B27;
+vulnerable;Checkov;CKV2_AWS_62;Ensure S3 buckets should have event notifications enabled;storage.tf;aws_s3_bucket.data;zasadne spoza listy;;
+vulnerable;Checkov;CKV_AWS_21;Ensure all data stored in the S3 bucket have versioning enabled;storage.tf;aws_s3_bucket.data;wykrycie błędu;B28;
+vulnerable;Checkov;CKV2_AWS_61;Ensure that an S3 bucket has a lifecycle configuration;storage.tf;aws_s3_bucket.logs;zasadne spoza listy;;
+vulnerable;Checkov;CKV_AWS_144;Ensure that S3 bucket has cross-region replication enabled;storage.tf;aws_s3_bucket.logs;zasadne spoza listy;;
+vulnerable;Checkov;CKV2_AWS_62;Ensure S3 buckets should have event notifications enabled;storage.tf;aws_s3_bucket.logs;zasadne spoza listy;;
+vulnerable;Checkov;CKV_AWS_145;Ensure that S3 buckets are encrypted with KMS by default;storage.tf;aws_s3_bucket.logs;konfiguracja zamierzona;;logi load balancera wymagaja SSE-S3
+vulnerable;Checkov;CKV_AWS_70;Ensure S3 bucket does not allow an action with any Principal;storage.tf;aws_s3_bucket_policy.data;wykrycie błędu;B02;
+vulnerable;Checkov;CKV_AWS_53;Ensure S3 bucket has block public ACLS enabled;storage.tf;aws_s3_bucket_public_access_block.data;wykrycie błędu;B01;
+vulnerable;Checkov;CKV_AWS_55;Ensure S3 bucket has ignore public ACLs enabled;storage.tf;aws_s3_bucket_public_access_block.data;wykrycie błędu;B01;
+vulnerable;Checkov;CKV_AWS_56;Ensure S3 bucket has 'restrict_public_buckets' enabled;storage.tf;aws_s3_bucket_public_access_block.data;wykrycie błędu;B01;
+vulnerable;Checkov;CKV_AWS_54;Ensure S3 bucket has block public policy enabled;storage.tf;aws_s3_bucket_public_access_block.data;wykrycie błędu;B01;
+vulnerable;KICS;c4d3b58a;Passwords And Secrets - Password in URL;compute.tf;;wykrycie błędu;B23;
+vulnerable;KICS;de7f5e83;ALB Listening on HTTP;compute.tf;http;wykrycie błędu;B13;
+vulnerable;KICS;afecd1f1;ALB Deletion Protection Disabled;compute.tf;iac-thesis-alb;zasadne spoza listy;;
+vulnerable;KICS;0afa6ab8;ALB Is Not Integrated With WAF;compute.tf;iac-thesis-alb;zasadne spoza listy;;
+vulnerable;KICS;084c6686;Shield Advanced Not In Use;compute.tf;iac-thesis-alb;zasadne spoza listy;;
+vulnerable;KICS;1f624961;Block Device Is Not Encrypted;compute.tf;iac-thesis-app;wykrycie błędu;B11;
+vulnerable;KICS;5a2486aa;EC2 Instance Has Public IP;compute.tf;iac-thesis-app;fałszywy alarm;;serwer w podsieci prywatnej nie ma publicznego adresu
+vulnerable;KICS;c306ac53;Instance Uses Metadata Service IMDSv1;compute.tf;iac-thesis-app;wykrycie błędu;B19;
+vulnerable;KICS;cc997676;EBS Volume Encryption Disabled;compute.tf;iac-thesis-app-data;wykrycie błędu;B09;
+vulnerable;KICS;5a2486aa;EC2 Instance Has Public IP;compute.tf;iac-thesis-bastion;konfiguracja zamierzona;;bastion musi miec publiczny adres IP
+vulnerable;KICS;e592a0c5;IAM Access Analyzer Not Enabled;compute.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+vulnerable;KICS;487f4be7;Passwords And Secrets - Generic Password;database.tf;;wykrycie błędu;B21;
+vulnerable;KICS;820882c4;Postgres RDS logging disabled;database.tf;iac-thesis-postgres16;zasadne spoza listy;;
+vulnerable;KICS;35113e6f;RDS DB Instance Publicly Accessible;database.tf;main;wykrycie błędu;B08;
+vulnerable;KICS;08bd0760;DB Instance Storage Not Encrypted;database.tf;main;wykrycie błędu;B10;
+vulnerable;KICS;88fd05e0;IAM Database Auth Not Enabled;database.tf;main;zasadne spoza listy;;
+vulnerable;KICS;1dc73fb4;RDS With Backup Disabled;database.tf;main;wykrycie błędu;B30;
+vulnerable;KICS;8d7f7b8c;RDS Without Logging;database.tf;main;zasadne spoza listy;;
+vulnerable;KICS;e592a0c5;IAM Access Analyzer Not Enabled;database.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+vulnerable;KICS;7ebc9038;KMS Key With Vulnerable Policy;encryption.tf;main;zasadne spoza listy;;brak jawnej polityki klucza
+vulnerable;KICS;22fbfeac;CMK Rotation Disabled;encryption.tf;main;wykrycie błędu;B12;
+vulnerable;KICS;e592a0c5;IAM Access Analyzer Not Enabled;encryption.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+vulnerable;KICS;b4378389;IAM Policies Attached To User;iam.tf;deployer_admin;zasadne spoza listy;;trafienie obok B20
+vulnerable;KICS;575a2155;IAM Policy Grants Full Permissions;iam.tf;iac-thesis-app-full-access;wykrycie błędu;B17;
+vulnerable;KICS;2f37c4a3;IAM Policies With Full Privileges;iam.tf;iac-thesis-app-full-access;wykrycie błędu;B17;
+vulnerable;KICS;ba2ed23b;IAM policy allows for data exfiltration;iam.tf;iac-thesis-app-full-access;wykrycie błędu;B17;
+vulnerable;KICS;0ca1017d;Lambda IAM InvokeFunction Misconfigured;iam.tf;iac-thesis-app-full-access;wykrycie błędu;B17;
+vulnerable;KICS;e592a0c5;IAM Access Analyzer Not Enabled;iam.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+vulnerable;KICS;52ffcfa6;CloudTrail Log File Validation Disabled;logging.tf;iac-thesis-trail;wykrycie błędu;B25;
+vulnerable;KICS;17b30f8f;CloudTrail Not Integrated With CloudWatch;logging.tf;iac-thesis-trail;zasadne spoza listy;;
+vulnerable;KICS;17b30f8f;CloudTrail Not Integrated With CloudWatch;logging.tf;iac-thesis-trail;zasadne spoza listy;;
+vulnerable;KICS;482b7d26;CloudTrail SNS Topic Name Undefined;logging.tf;iac-thesis-trail;zasadne spoza listy;;
+vulnerable;KICS;e592a0c5;IAM Access Analyzer Not Enabled;logging.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+vulnerable;KICS;381c3f2a;Sensitive Port Is Exposed To Entire Network;network.tf;app_admin_panel;wykrycie błędu;B06;
+vulnerable;KICS;4728cd65;Unrestricted Security Group Ingress;network.tf;app_admin_panel;wykrycie błędu;B06;
+vulnerable;KICS;381c3f2a;Sensitive Port Is Exposed To Entire Network;network.tf;iac-thesis-alb-sg;konfiguracja zamierzona;;
+vulnerable;KICS;381c3f2a;Sensitive Port Is Exposed To Entire Network;network.tf;iac-thesis-alb-sg;konfiguracja zamierzona;;
+vulnerable;KICS;4728cd65;Unrestricted Security Group Ingress;network.tf;iac-thesis-alb-sg;konfiguracja zamierzona;;
+vulnerable;KICS;4728cd65;Unrestricted Security Group Ingress;network.tf;iac-thesis-alb-sg;konfiguracja zamierzona;;
+vulnerable;KICS;ffac8a12;HTTP Port Open To Internet;network.tf;iac-thesis-alb-sg;konfiguracja zamierzona;;
+vulnerable;KICS;4849211b;Security Group Not Used;network.tf;iac-thesis-alb-sg;fałszywy alarm;;grupa jest uzywana
+vulnerable;KICS;381c3f2a;Sensitive Port Is Exposed To Entire Network;network.tf;iac-thesis-bastion-sg;wykrycie błędu;B05;
+vulnerable;KICS;4728cd65;Unrestricted Security Group Ingress;network.tf;iac-thesis-bastion-sg;wykrycie błędu;B05;
+vulnerable;KICS;65905cec;Security Group With Unrestricted Access To SSH;network.tf;iac-thesis-bastion-sg;wykrycie błędu;B05;
+vulnerable;KICS;4849211b;Security Group Not Used;network.tf;iac-thesis-bastion-sg;fałszywy alarm;;grupa jest uzywana
+vulnerable;KICS;381c3f2a;Sensitive Port Is Exposed To Entire Network;network.tf;iac-thesis-db-sg;wykrycie błędu;B07;
+vulnerable;KICS;4728cd65;Unrestricted Security Group Ingress;network.tf;iac-thesis-db-sg;wykrycie błędu;B07;
+vulnerable;KICS;4849211b;Security Group Not Used;network.tf;iac-thesis-db-sg;fałszywy alarm;;grupa jest uzywana
+vulnerable;KICS;f83121ea;VPC FlowLogs Disabled;network.tf;main;wykrycie błędu;B26;
+vulnerable;KICS;fd632aaf;VPC Without Network Firewall;network.tf;main;zasadne spoza listy;;
+vulnerable;KICS;e592a0c5;IAM Access Analyzer Not Enabled;network.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+vulnerable;KICS;76c0bcde;Passwords And Secrets - AWS Access Key;providers.tf;;wykrycie błędu;B22;
+vulnerable;KICS;7f370dd5;Passwords And Secrets - Generic Access Key;providers.tf;;wykrycie błędu;B22;
+vulnerable;KICS;3e2d3b2f;Passwords And Secrets - Generic Secret;providers.tf;;wykrycie błędu;B22;
+vulnerable;KICS;487f4be7;Passwords And Secrets - Generic Password;secrets.tf;;wykrycie błędu;B24;
+vulnerable;KICS;e592a0c5;IAM Access Analyzer Not Enabled;secrets.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+vulnerable;KICS;4bc4dd4c;S3 Bucket Policy Accepts HTTP Requests;storage.tf;${aws_s3_bucket.data.id};wykrycie błędu;B15;
+vulnerable;KICS;c5b31ab9;S3 Bucket Without Enabled MFA Delete;storage.tf;backups;zasadne spoza listy;;
+vulnerable;KICS;d0cc8694;S3 Bucket Allows Public ACL;storage.tf;data;wykrycie błędu;B01;
+vulnerable;KICS;1a4bc881;S3 Bucket Allows Public Policy;storage.tf;data;wykrycie błędu;B01;
+vulnerable;KICS;4fa66806;S3 Bucket Without Ignore Public ACL;storage.tf;data;wykrycie błędu;B01;
+vulnerable;KICS;f861041c;S3 Bucket Logging Disabled;storage.tf;iac-thesis-app-data;wykrycie błędu;B27;
+vulnerable;KICS;568a4d22;S3 Bucket Without Versioning;storage.tf;iac-thesis-app-data;wykrycie błędu;B28;
+vulnerable;KICS;ee9e50e8;CloudTrail Log Files S3 Bucket with Logging Disabled;storage.tf;iac-thesis-logs;zasadne spoza listy;;
+vulnerable;KICS;c5b31ab9;S3 Bucket Without Enabled MFA Delete;storage.tf;logs;zasadne spoza listy;;
+vulnerable;KICS;e592a0c5;IAM Access Analyzer Not Enabled;storage.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+vulnerable;Trivy;AWS-0026;EBS volumes must be encrypted;compute.tf;aws_ebs_volume.app_data;wykrycie błędu;B09;
+vulnerable;Trivy;AWS-0027;EBS volume encryption should use Customer Managed Keys;compute.tf;aws_ebs_volume.app_data;wykrycie błędu;B09;
+vulnerable;Trivy;AWS-0028;aws_instance should activate session tokens for Instance Metadata Service.;compute.tf;aws_instance.app;wykrycie błędu;B19;
+vulnerable;Trivy;AWS-0131;Instance with unencrypted block device.;compute.tf;aws_instance.app;wykrycie błędu;B11;
+vulnerable;Trivy;AWS-0053;Load balancer is exposed to the internet.;compute.tf;aws_lb.app;konfiguracja zamierzona;;load balancer udostepnia aplikacje w internecie
+vulnerable;Trivy;AWS-0054;Use of plain HTTP.;compute.tf;aws_lb_listener.http;wykrycie błędu;B13;
+vulnerable;Trivy;AWS-0047;An outdated SSL policy is in use by a load balancer.;compute.tf;aws_lb_listener.https;wykrycie błędu;B14;
+vulnerable;Trivy;AWS-0077;RDS Cluster and RDS instance should have backup retention longer than default 1 day;database.tf;aws_db_instance.main;wykrycie błędu;B30;
+vulnerable;Trivy;AWS-0080;RDS encryption has not been enabled at a DB Instance level.;database.tf;aws_db_instance.main;wykrycie błędu;B10;
+vulnerable;Trivy;AWS-0133;Enable Performance Insights to detect potential problems;database.tf;aws_db_instance.main;zasadne spoza listy;;
+vulnerable;Trivy;AWS-0176;RDS IAM Database Authentication Disabled;database.tf;aws_db_instance.main;zasadne spoza listy;;
+vulnerable;Trivy;AWS-0177;RDS Deletion Protection Disabled;database.tf;aws_db_instance.main;wykrycie błędu;B29;
+vulnerable;Trivy;AWS-0180;RDS Publicly Accessible;database.tf;aws_db_instance.main;wykrycie błędu;B08;
+vulnerable;Trivy;AWS-0065;A KMS key is not configured to auto-rotate.;encryption.tf;aws_kms_key.main;wykrycie błędu;B12;
+vulnerable;Trivy;AWS-0345;Disallow unrestricted S3 IAM Policies;iam.tf;aws_iam_role_policy.app_backups;wykrycie błędu;B18;
+vulnerable;Trivy;AWS-0143;IAM policies should not be granted directly to users.;iam.tf;aws_iam_user.deployer;zasadne spoza listy;;trafienie obok B20
+vulnerable;Trivy;AWS-0016;Cloudtrail log validation should be enabled to prevent tampering of log data;logging.tf;aws_cloudtrail.main;wykrycie błędu;B25;
+vulnerable;Trivy;AWS-0162;CloudTrail logs should be stored in S3 and also sent to CloudWatch Logs;logging.tf;aws_cloudtrail.main;zasadne spoza listy;;
+vulnerable;Trivy;AWS-0107;Security groups should not allow unrestricted ingress to SSH or RDP from any IP address.;network.tf;aws_security_group.bastion;wykrycie błędu;B05;
+vulnerable;Trivy;AWS-0178;"VPC Flow Logs is a feature that enables you to capture information about the IP traffic going to and from network interfaces in your VPC. After you've created a flow log, you can view and retrieve its data in Amazon CloudWatch Logs. It is recommended that VPC Flow Logs be enabled for packet ""Rejects"" for VPCs.";network.tf;aws_vpc.main;wykrycie błędu;B26;
+vulnerable;Trivy;AWS-0104;A security group rule should not allow unrestricted egress to any IP address.;network.tf;aws_vpc_security_group_egress_rule.app_https_out;konfiguracja zamierzona;;serwer pobiera aktualizacje przez HTTPS
+vulnerable;Trivy;aws-access-key-id;AWS Access Key ID;providers.tf;SECRET;wykrycie błędu;B22;
+vulnerable;Trivy;AWS-0089;S3 Bucket Logging;storage.tf;aws_s3_bucket.data;wykrycie błędu;B27;
+vulnerable;Trivy;AWS-0090;S3 Data should be versioned;storage.tf;aws_s3_bucket.data;wykrycie błędu;B28;
+vulnerable;Trivy;AWS-0089;S3 Bucket Logging;storage.tf;aws_s3_bucket.logs;zasadne spoza listy;;
+vulnerable;Trivy;AWS-0163;You should enable bucket access logging on the CloudTrail S3 bucket.;storage.tf;aws_s3_bucket.logs;zasadne spoza listy;;
+vulnerable;Trivy;AWS-0086;S3 Access block should block public ACL;storage.tf;aws_s3_bucket_public_access_block.data;wykrycie błędu;B01;
+vulnerable;Trivy;AWS-0087;S3 Access block should block public policy;storage.tf;aws_s3_bucket_public_access_block.data;wykrycie błędu;B01;
+vulnerable;Trivy;AWS-0091;S3 Access Block should Ignore Public ACL;storage.tf;aws_s3_bucket_public_access_block.data;wykrycie błędu;B01;
+vulnerable;Trivy;AWS-0093;S3 Access block should restrict public bucket to limit access;storage.tf;aws_s3_bucket_public_access_block.data;wykrycie błędu;B01;
+vulnerable;Trivy;AWS-0132;S3 encryption should use Customer Managed Keys;storage.tf;aws_s3_bucket_server_side_encryption_configuration.logs;konfiguracja zamierzona;;logi load balancera wymagaja SSE-S3
+fixed;Checkov;CKV_AWS_205;Ensure to Limit AMI launch Permissions;compute.tf;aws_ami_launch_permission.app_backup_account;konfiguracja zamierzona;;udostepnienie wylacznie kontu kopii zapasowych (poprawka B04)
+fixed;Checkov;CKV_AWS_88;EC2 instance should not have public IP.;compute.tf;aws_instance.bastion;konfiguracja zamierzona;;bastion musi miec publiczny adres IP
+fixed;Checkov;CKV2_AWS_41;Ensure an IAM role is attached to EC2 instance;compute.tf;aws_instance.bastion;zasadne spoza listy;;brak roli IAM bastionu
+fixed;Checkov;CKV_AWS_150;Ensure that Load Balancer has deletion protection enabled;compute.tf;aws_lb.app;zasadne spoza listy;;
+fixed;Checkov;CKV2_AWS_28;Ensure public facing ALB are protected by WAF;compute.tf;aws_lb.app;zasadne spoza listy;;
+fixed;Checkov;CKV_AWS_161;Ensure RDS database has IAM authentication enabled;database.tf;aws_db_instance.main;zasadne spoza listy;;
+fixed;Checkov;CKV_AWS_118;Ensure that enhanced monitoring is enabled for Amazon RDS instances;database.tf;aws_db_instance.main;zasadne spoza listy;;
+fixed;Checkov;CKV_AWS_353;Ensure that RDS instances have performance insights enabled;database.tf;aws_db_instance.main;zasadne spoza listy;;
+fixed;Checkov;CKV_AWS_157;Ensure that RDS instances have Multi-AZ enabled;database.tf;aws_db_instance.main;zasadne spoza listy;;
+fixed;Checkov;CKV_AWS_129;Ensure that respective logs of Amazon Relational Database Service (Amazon RDS) are enabled;database.tf;aws_db_instance.main;zasadne spoza listy;;
+fixed;Checkov;CKV2_AWS_64;Ensure KMS key Policy is defined;encryption.tf;aws_kms_key.main;zasadne spoza listy;;
+fixed;Checkov;CKV_AWS_273;Ensure access is controlled through SSO and not AWS IAM defined users;iam.tf;aws_iam_user.deployer;zasadne spoza listy;;
+fixed;Checkov;CKV_AWS_252;Ensure CloudTrail defines an SNS Topic;logging.tf;aws_cloudtrail.main;zasadne spoza listy;;
+fixed;Checkov;CKV2_AWS_10;Ensure CloudTrail trails are integrated with CloudWatch Logs;logging.tf;aws_cloudtrail.main;zasadne spoza listy;;
+fixed;Checkov;CKV_AWS_260;Ensure no security groups allow ingress from 0.0.0.0:0 to port 80;network.tf;aws_security_group.alb;konfiguracja zamierzona;;load balancer przyjmuje HTTP z internetu
+fixed;Checkov;CKV2_AWS_12;Ensure the default security group of every VPC restricts all traffic;network.tf;aws_vpc.main;zasadne spoza listy;;
+fixed;Checkov;CKV_AWS_260;Ensure no security groups allow ingress from 0.0.0.0:0 to port 80;network.tf;aws_vpc_security_group_ingress_rule.app_http_from_alb;fałszywy alarm;;ruch tylko z grupy load balancera
+fixed;Checkov;CKV_AWS_24;Ensure no security groups allow ingress from 0.0.0.0:0 to port 22;network.tf;aws_vpc_security_group_ingress_rule.app_ssh_from_bastion;fałszywy alarm;;ruch tylko z grupy bastionu
+fixed;Checkov;CKV2_AWS_57;Ensure Secrets Manager secrets should have automatic rotation enabled;secrets.tf;aws_secretsmanager_secret.db;zasadne spoza listy;;
+fixed;Checkov;CKV2_AWS_61;Ensure that an S3 bucket has a lifecycle configuration;storage.tf;aws_s3_bucket.backups;zasadne spoza listy;;
+fixed;Checkov;CKV2_AWS_62;Ensure S3 buckets should have event notifications enabled;storage.tf;aws_s3_bucket.backups;zasadne spoza listy;;
+fixed;Checkov;CKV_AWS_144;Ensure that S3 bucket has cross-region replication enabled;storage.tf;aws_s3_bucket.backups;zasadne spoza listy;;
+fixed;Checkov;CKV2_AWS_61;Ensure that an S3 bucket has a lifecycle configuration;storage.tf;aws_s3_bucket.data;zasadne spoza listy;;
+fixed;Checkov;CKV2_AWS_62;Ensure S3 buckets should have event notifications enabled;storage.tf;aws_s3_bucket.data;zasadne spoza listy;;
+fixed;Checkov;CKV_AWS_144;Ensure that S3 bucket has cross-region replication enabled;storage.tf;aws_s3_bucket.data;zasadne spoza listy;;
+fixed;Checkov;CKV2_AWS_61;Ensure that an S3 bucket has a lifecycle configuration;storage.tf;aws_s3_bucket.logs;zasadne spoza listy;;
+fixed;Checkov;CKV_AWS_145;Ensure that S3 buckets are encrypted with KMS by default;storage.tf;aws_s3_bucket.logs;konfiguracja zamierzona;;logi load balancera wymagaja SSE-S3
+fixed;Checkov;CKV2_AWS_62;Ensure S3 buckets should have event notifications enabled;storage.tf;aws_s3_bucket.logs;zasadne spoza listy;;
+fixed;Checkov;CKV_AWS_144;Ensure that S3 bucket has cross-region replication enabled;storage.tf;aws_s3_bucket.logs;zasadne spoza listy;;
+fixed;KICS;afecd1f1;ALB Deletion Protection Disabled;compute.tf;iac-thesis-alb;zasadne spoza listy;;
+fixed;KICS;0afa6ab8;ALB Is Not Integrated With WAF;compute.tf;iac-thesis-alb;zasadne spoza listy;;
+fixed;KICS;084c6686;Shield Advanced Not In Use;compute.tf;iac-thesis-alb;zasadne spoza listy;;
+fixed;KICS;5a2486aa;EC2 Instance Has Public IP;compute.tf;iac-thesis-app;fałszywy alarm;;serwer w podsieci prywatnej nie ma publicznego adresu
+fixed;KICS;5a2486aa;EC2 Instance Has Public IP;compute.tf;iac-thesis-bastion;konfiguracja zamierzona;;bastion musi miec publiczny adres IP
+fixed;KICS;e592a0c5;IAM Access Analyzer Not Enabled;compute.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+fixed;KICS;820882c4;Postgres RDS logging disabled;database.tf;iac-thesis-postgres16;zasadne spoza listy;;
+fixed;KICS;88fd05e0;IAM Database Auth Not Enabled;database.tf;main;zasadne spoza listy;;
+fixed;KICS;8d7f7b8c;RDS Without Logging;database.tf;main;zasadne spoza listy;;
+fixed;KICS;e592a0c5;IAM Access Analyzer Not Enabled;database.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+fixed;KICS;7ebc9038;KMS Key With Vulnerable Policy;encryption.tf;main;zasadne spoza listy;;brak jawnej polityki klucza
+fixed;KICS;e592a0c5;IAM Access Analyzer Not Enabled;encryption.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+fixed;KICS;e592a0c5;IAM Access Analyzer Not Enabled;iam.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+fixed;KICS;17b30f8f;CloudTrail Not Integrated With CloudWatch;logging.tf;iac-thesis-trail;zasadne spoza listy;;
+fixed;KICS;17b30f8f;CloudTrail Not Integrated With CloudWatch;logging.tf;iac-thesis-trail;zasadne spoza listy;;
+fixed;KICS;482b7d26;CloudTrail SNS Topic Name Undefined;logging.tf;iac-thesis-trail;zasadne spoza listy;;
+fixed;KICS;e592a0c5;IAM Access Analyzer Not Enabled;logging.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+fixed;KICS;381c3f2a;Sensitive Port Is Exposed To Entire Network;network.tf;iac-thesis-alb-sg;konfiguracja zamierzona;;
+fixed;KICS;381c3f2a;Sensitive Port Is Exposed To Entire Network;network.tf;iac-thesis-alb-sg;konfiguracja zamierzona;;
+fixed;KICS;4728cd65;Unrestricted Security Group Ingress;network.tf;iac-thesis-alb-sg;konfiguracja zamierzona;;
+fixed;KICS;4728cd65;Unrestricted Security Group Ingress;network.tf;iac-thesis-alb-sg;konfiguracja zamierzona;;
+fixed;KICS;ffac8a12;HTTP Port Open To Internet;network.tf;iac-thesis-alb-sg;konfiguracja zamierzona;;
+fixed;KICS;4849211b;Security Group Not Used;network.tf;iac-thesis-alb-sg;fałszywy alarm;;grupa jest uzywana
+fixed;KICS;4849211b;Security Group Not Used;network.tf;iac-thesis-bastion-sg;fałszywy alarm;;grupa jest uzywana
+fixed;KICS;92fe237e;Sensitive Port Is Exposed To Wide Private Network;network.tf;iac-thesis-db-sg;zasadne spoza listy;;baza dostepna z calej sieci VPC
+fixed;KICS;4849211b;Security Group Not Used;network.tf;iac-thesis-db-sg;fałszywy alarm;;grupa jest uzywana
+fixed;KICS;fd632aaf;VPC Without Network Firewall;network.tf;main;zasadne spoza listy;;
+fixed;KICS;e592a0c5;IAM Access Analyzer Not Enabled;network.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+fixed;KICS;e592a0c5;IAM Access Analyzer Not Enabled;secrets.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+fixed;KICS;c5b31ab9;S3 Bucket Without Enabled MFA Delete;storage.tf;backups;zasadne spoza listy;;
+fixed;KICS;c5b31ab9;S3 Bucket Without Enabled MFA Delete;storage.tf;data;zasadne spoza listy;;
+fixed;KICS;ee9e50e8;CloudTrail Log Files S3 Bucket with Logging Disabled;storage.tf;iac-thesis-logs;zasadne spoza listy;;
+fixed;KICS;c5b31ab9;S3 Bucket Without Enabled MFA Delete;storage.tf;logs;zasadne spoza listy;;
+fixed;KICS;e592a0c5;IAM Access Analyzer Not Enabled;storage.tf;n/a;zasadne spoza listy;;zglaszane osobno dla kazdego pliku
+fixed;Trivy;AWS-0053;Load balancer is exposed to the internet.;compute.tf;aws_lb.app;konfiguracja zamierzona;;load balancer udostepnia aplikacje w internecie
+fixed;Trivy;AWS-0133;Enable Performance Insights to detect potential problems;database.tf;aws_db_instance.main;zasadne spoza listy;;
+fixed;Trivy;AWS-0176;RDS IAM Database Authentication Disabled;database.tf;aws_db_instance.main;zasadne spoza listy;;
+fixed;Trivy;AWS-0123;IAM groups should have MFA enforcement activated.;iam.tf;aws_iam_group.deployers;zasadne spoza listy;;zasob dodany w wersji poprawionej
+fixed;Trivy;AWS-0162;CloudTrail logs should be stored in S3 and also sent to CloudWatch Logs;logging.tf;aws_cloudtrail.main;zasadne spoza listy;;
+fixed;Trivy;AWS-0104;A security group rule should not allow unrestricted egress to any IP address.;network.tf;aws_vpc_security_group_egress_rule.app_https_out;konfiguracja zamierzona;;serwer pobiera aktualizacje przez HTTPS
+fixed;Trivy;AWS-0089;S3 Bucket Logging;storage.tf;aws_s3_bucket.logs;zasadne spoza listy;;
+fixed;Trivy;AWS-0163;You should enable bucket access logging on the CloudTrail S3 bucket.;storage.tf;aws_s3_bucket.logs;zasadne spoza listy;;
+fixed;Trivy;AWS-0132;S3 encryption should use Customer Managed Keys;storage.tf;aws_s3_bucket_server_side_encryption_configuration.logs;konfiguracja zamierzona;;logi load balancera wymagaja SSE-S3

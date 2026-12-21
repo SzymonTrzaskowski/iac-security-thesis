@@ -1,0 +1,20 @@
+metadata:
+  id: "CKV2_PD_1"
+  name: "Reguła grupy zabezpieczeń nie może otwierać dostępu z 0.0.0.0/0 do portów innych niż 80 i 443"
+  category: "NETWORKING"
+definition:
+  or:
+    - cond_type: attribute
+      resource_types:
+        - aws_vpc_security_group_ingress_rule
+      attribute: cidr_ipv4
+      operator: not_equals
+      value: "0.0.0.0/0"
+    - cond_type: attribute
+      resource_types:
+        - aws_vpc_security_group_ingress_rule
+      attribute: from_port
+      operator: within
+      value:
+        - 80
+        - 443
